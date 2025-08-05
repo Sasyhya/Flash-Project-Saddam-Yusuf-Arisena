@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SWF Viewer with Ruffle</title>
+  <style>
+    body {
+      background-color: #f4f4f4;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 2rem;
+    }
+    #flash-container {
+      width: 800px;
+      margin: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Flash SWF Viewer</h1>
+  <div id="flash-container">
+    <embed src="MEDIANEW.swf" width="800" height="600">
+  </div>
+
+  <script src="ruffle/ruffle.js"></script>
+  <script>
+    window.RufflePlayer = window.RufflePlayer || {};
+    window.addEventListener("load", () => {
+      const ruffle = window.RufflePlayer.newest();
+      const container = document.getElementById("flash-container");
+      const player = ruffle.createPlayer();
+      container.innerHTML = "";
+      container.appendChild(player);
+      player.load("namafile.swf");
+    });
+  </script>
+</body>
+</html>
